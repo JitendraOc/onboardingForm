@@ -46,11 +46,11 @@ const FormInput = ({ name, label, placeholder, form, type = "text", ...props }: 
                   }
                   field.onChange(e);
                 }}
-                className={`pr-10 ${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green-500' : ''}`}
+                className={`pr-10 ${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green' : ''}`}
               />
             </FormControl>
             <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-              {isValid && <CheckCircle2 className="h-5 w-5 text-green-500" />}
+              {isValid && <CheckCircle2 className="h-5 w-5 text-green" />}
               {hasError && <AlertCircle className="h-5 w-5 text-destructive" />}
             </div>
           </div>
@@ -78,7 +78,7 @@ const FormSelect = ({ name, label, placeholder, options, form }: { name: keyof O
           <div className="relative">
             <Select onValueChange={field.onChange} defaultValue={field.value}>
               <FormControl>
-                <SelectTrigger className={`${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green-500' : ''}`}>
+                <SelectTrigger className={`${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green' : ''}`}>
                   <SelectValue placeholder={placeholder} />
                 </SelectTrigger>
               </FormControl>
@@ -89,7 +89,7 @@ const FormSelect = ({ name, label, placeholder, options, form }: { name: keyof O
               </SelectContent>
             </Select>
             <div className="absolute inset-y-0 right-0 pr-10 flex items-center pointer-events-none">
-              {isValid && <CheckCircle2 className="h-5 w-5 text-green-500" />}
+              {isValid && <CheckCircle2 className="h-5 w-5 text-green" />}
               {hasError && <AlertCircle className="h-5 w-5 text-destructive" />}
             </div>
           </div>
@@ -115,13 +115,13 @@ const FormFile = ({ name, label, form }: { name: keyof OnboardingData; label: st
         <FormItem>
           <FormLabel>{label}</FormLabel>
           <FormControl>
-             <label htmlFor={name as string} className={`relative flex items-center justify-between p-2 rounded-md border cursor-pointer ${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green-500' : ''}`}>
+             <label htmlFor={name as string} className={`relative flex items-center justify-between p-2 rounded-md border cursor-pointer ${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green' : ''}`}>
               <Input id={name as string} type="file" className="hidden" onChange={(e) => field.onChange(e.target.files)} accept="image/png, image/jpeg, image/jpg, application/pdf" />
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Upload className="h-4 w-4" />
                 <span>{fileList?.[0]?.name || 'Upload file'}</span>
               </div>
-               {isValid && <CheckCircle2 className="h-5 w-5 text-green-500" />}
+               {isValid && <CheckCircle2 className="h-5 w-5 text-green" />}
                {hasError && <AlertCircle className="h-5 w-5 text-destructive" />}
             </label>
           </FormControl>

@@ -26,7 +26,7 @@ const statusConfig = {
   approved: {
     title: "Application Approved",
     Icon: CheckCircle2,
-    iconClassName: "text-green-500",
+    iconClassName: "text-green",
     description: "Congratulations! Your application has been approved.",
   },
   pending: {

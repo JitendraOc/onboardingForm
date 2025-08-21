@@ -18,14 +18,14 @@ interface OnboardingFormProps {
   onSubmit: (data: OnboardingData) => void;
 }
 
-const FormInput = ({ name, label, placeholder, form, type = "text", ...props }: { name: keyof OnboardingData; label: string; placeholder: string; form: any, type?: string, onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void }) => {
+const FormInput = ({ name, label, placeholder, form, type = "text", ...props }: { name: keyof OnboardingData; label: string | React.ReactNode; placeholder: string; form: any, type?: string, onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void }) => {
   const { formState: { touchedFields, errors }, getFieldState, watch } = form;
   const fieldState = getFieldState(name);
   const isTouched = touchedFields[name];
   const hasError = !!errors[name];
   const value = watch(name);
   const isOptional = name === 'gstNo';
-  const isValid = isTouched && !hasError && (isOptional ? value : !!value);
+  const isValid = isTouched && !hasError && (isOptional ? !!value : !!value);
 
   return (
     <FormField
@@ -61,7 +61,7 @@ const FormInput = ({ name, label, placeholder, form, type = "text", ...props }: 
   );
 };
 
-const FormSelect = ({ name, label, placeholder, options, form }: { name: keyof OnboardingData; label: string; placeholder: string; options: {value: string, label: string}[]; form: any }) => {
+const FormSelect = ({ name, label, placeholder, options, form }: { name: keyof OnboardingData; label: string | React.ReactNode; placeholder: string; options: {value: string, label: string}[]; form: any }) => {
   const { formState: { touchedFields, errors }, getFieldState } = form;
   const fieldState = getFieldState(name);
   const isTouched = touchedFields[name];
@@ -100,7 +100,7 @@ const FormSelect = ({ name, label, placeholder, options, form }: { name: keyof O
   )
 }
 
-const FormFile = ({ name, label, form }: { name: keyof OnboardingData; label: string; form: any }) => {
+const FormFile = ({ name, label, form }: { name: keyof OnboardingData; label: string | React.ReactNode; form: any }) => {
   const { formState: { errors }, getFieldState } = form;
   const fileList = form.watch(name);
   const fieldState = getFieldState(name);
@@ -115,15 +115,15 @@ const FormFile = ({ name, label, form }: { name: keyof OnboardingData; label: st
         <FormItem>
           <FormLabel>{label}</FormLabel>
           <FormControl>
-             <div className={`relative flex items-center justify-between p-2 rounded-md border ${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green-500' : ''}`}>
+             <label htmlFor={name as string} className={`relative flex items-center justify-between p-2 rounded-md border cursor-pointer ${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green-500' : ''}`}>
               <Input id={name as string} type="file" className="hidden" onChange={(e) => field.onChange(e.target.files)} accept="image/png, image/jpeg, image/jpg, application/pdf" />
-              <label htmlFor={name as string} className="cursor-pointer flex items-center gap-2 text-sm text-muted-foreground">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Upload className="h-4 w-4" />
                 <span>{fileList?.[0]?.name || 'Upload file'}</span>
-              </label>
+              </div>
                {isValid && <CheckCircle2 className="h-5 w-5 text-green-500" />}
                {hasError && <AlertCircle className="h-5 w-5 text-destructive" />}
-            </div>
+            </label>
           </FormControl>
           <FormMessage />
         </FormItem>

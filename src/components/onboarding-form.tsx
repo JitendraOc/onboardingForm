@@ -24,7 +24,8 @@ const FormInput = ({ name, label, placeholder, form, type = "text", ...props }: 
   const isTouched = touchedFields[name];
   const hasError = !!errors[name];
   const value = watch(name);
-  const isValid = isTouched && !hasError && !!value;
+  const isOptional = name === 'gstNo';
+  const isValid = isTouched && !hasError && (isOptional ? value : !!value);
 
   return (
     <FormField
@@ -131,6 +132,13 @@ const FormFile = ({ name, label, form }: { name: keyof OnboardingData; label: st
   )
 }
 
+const RequiredLabel = ({ children }: { children: React.ReactNode }) => (
+  <span>
+    {children}
+    <span className="text-destructive">*</span>
+  </span>
+);
+
 export default function OnboardingForm({ initialData, onSubmit }: OnboardingFormProps) {
   const form = useForm<OnboardingData>({
     resolver: zodResolver(onboardingSchema),
@@ -180,17 +188,17 @@ export default function OnboardingForm({ initialData, onSubmit }: OnboardingForm
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onFormSubmit)} className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <FormInput name="name" label="Full Name" placeholder="Enter your full name" form={form} />
-          <FormInput name="email" label="Email ID" placeholder="Enter your email" form={form} type="email" />
-          <FormInput name="mobile" label="Mobile Number" placeholder="Enter your mobile number" form={form} type="tel" />
-          <FormInput name="medicalRegNo" label="Medical Registration Number" placeholder="Enter registration number" form={form} />
-          <FormInput name="address" label="Address" placeholder="Enter your address" form={form} />
-          <FormInput name="city" label="City" placeholder="Enter your city" form={form} />
-          <FormInput name="pincode" label="Pincode" placeholder="Enter 6-digit pincode" form={form} />
-          <FormSelect name="state" label="State" placeholder="Select your state" options={indianStates} form={form} />
+          <FormInput name="name" label={<RequiredLabel>Full Name</RequiredLabel>} placeholder="Enter your full name" form={form} />
+          <FormInput name="email" label={<RequiredLabel>Email ID</RequiredLabel>} placeholder="Enter your email" form={form} type="email" />
+          <FormInput name="mobile" label={<RequiredLabel>Mobile Number</RequiredLabel>} placeholder="Enter your mobile number" form={form} type="tel" />
+          <FormInput name="medicalRegNo" label={<RequiredLabel>Medical Registration Number</RequiredLabel>} placeholder="Enter registration number" form={form} />
+          <FormInput name="address" label={<RequiredLabel>Address</RequiredLabel>} placeholder="Enter your address" form={form} />
+          <FormInput name="city" label={<RequiredLabel>City</RequiredLabel>} placeholder="Enter your city" form={form} />
+          <FormInput name="pincode" label={<RequiredLabel>Pincode</RequiredLabel>} placeholder="Enter 6-digit pincode" form={form} />
+          <FormSelect name="state" label={<RequiredLabel>State</RequiredLabel>} placeholder="Select your state" options={indianStates} form={form} />
           <FormInput 
             name="panNo" 
-            label="PAN Number" 
+            label={<RequiredLabel>PAN Number</RequiredLabel>} 
             placeholder="Enter 10-digit PAN" 
             form={form} 
             onChange={(e) => {
@@ -198,15 +206,15 @@ export default function OnboardingForm({ initialData, onSubmit }: OnboardingForm
                 form.setValue("panNo", upperCaseValue, { shouldValidate: true, shouldTouch: true });
             }}
           />
-          <FormInput name="aadharNo" label="Aadhar Number" placeholder="Enter 12-digit Aadhar" form={form} />
+          <FormInput name="aadharNo" label={<RequiredLabel>Aadhar Number</RequiredLabel>} placeholder="Enter 12-digit Aadhar" form={form} />
           <FormInput name="gstNo" label="GST Number (Optional)" placeholder="Enter 15-digit GSTIN" form={form} />
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-          <FormFile name="medicalRegCertificate" label="Medical Registration Certificate / License" form={form} />
-          <FormFile name="panCard" label="Upload PAN Card" form={form} />
-          <FormFile name="aadharCard" label="Upload Aadhar Card" form={form} />
-          {gstNo && <FormFile name="gstCopy" label="Upload GST Copy" form={form} />}
+          <FormFile name="medicalRegCertificate" label={<RequiredLabel>Medical Registration Certificate / License</RequiredLabel>} form={form} />
+          <FormFile name="panCard" label={<RequiredLabel>Upload PAN Card</RequiredLabel>} form={form} />
+          <FormFile name="aadharCard" label={<RequiredLabel>Upload Aadhar Card</RequiredLabel>} form={form} />
+          {gstNo && <FormFile name="gstCopy" label={<RequiredLabel>Upload GST Copy</RequiredLabel>} form={form} />}
         </div>
 
         <div className="flex justify-end pt-6">

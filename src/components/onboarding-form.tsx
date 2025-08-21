@@ -19,11 +19,12 @@ interface OnboardingFormProps {
 }
 
 const FormInput = ({ name, label, placeholder, form, type = "text", ...props }: { name: keyof OnboardingData; label: string; placeholder: string; form: any, type?: string, onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void }) => {
-  const { formState: { touchedFields, errors }, getFieldState } = form;
+  const { formState: { touchedFields, errors }, getFieldState, watch } = form;
   const fieldState = getFieldState(name);
   const isTouched = touchedFields[name];
   const hasError = !!errors[name];
-  const isValid = isTouched && !hasError;
+  const value = watch(name);
+  const isValid = isTouched && !hasError && !!value;
 
   return (
     <FormField

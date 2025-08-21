@@ -1,0 +1,188 @@
+"use client";
+
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { onboardingSchema } from "@/lib/validators";
+import type { OnboardingData } from "@/types";
+import { indianStates } from "@/lib/indian-states";
+import { getStateFromPincode } from "@/lib/pincode-util";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { AlertCircle, CheckCircle2, Upload } from "lucide-react";
+import React, { useEffect } from "react";
+
+interface OnboardingFormProps {
+  initialData: OnboardingData | null;
+  onSubmit: (data: OnboardingData) => void;
+}
+
+const FormInput = ({ name, label, placeholder, form, type = "text" }: { name: keyof OnboardingData; label: string; placeholder: string; form: any, type?: string }) => {
+  const { formState: { touchedFields, errors }, getFieldState } = form;
+  const fieldState = getFieldState(name);
+  const isTouched = touchedFields[name];
+  const hasError = !!errors[name];
+  const isValid = isTouched && !hasError;
+
+  return (
+    <FormField
+      control={form.control}
+      name={name}
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel>{label}</FormLabel>
+          <div className="relative">
+            <FormControl>
+              <Input type={type} placeholder={placeholder} {...field} className={`pr-10 ${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green-500' : ''}`} />
+            </FormControl>
+            <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+              {isValid && <CheckCircle2 className="h-5 w-5 text-green-500" />}
+              {hasError && <AlertCircle className="h-5 w-5 text-destructive" />}
+            </div>
+          </div>
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+  );
+};
+
+const FormSelect = ({ name, label, placeholder, options, form }: { name: keyof OnboardingData; label: string; placeholder: string; options: {value: string, label: string}[]; form: any }) => {
+  const { formState: { touchedFields, errors }, getFieldState } = form;
+  const fieldState = getFieldState(name);
+  const isTouched = touchedFields[name];
+  const hasError = !!errors[name];
+  const isValid = isTouched && !hasError;
+  
+  return (
+    <FormField
+      control={form.control}
+      name={name}
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel>{label}</FormLabel>
+          <div className="relative">
+            <Select onValueChange={field.onChange} defaultValue={field.value}>
+              <FormControl>
+                <SelectTrigger className={`${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green-500' : ''}`}>
+                  <SelectValue placeholder={placeholder} />
+                </SelectTrigger>
+              </FormControl>
+              <SelectContent>
+                {options.map(option => (
+                  <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <div className="absolute inset-y-0 right-0 pr-10 flex items-center pointer-events-none">
+              {isValid && <CheckCircle2 className="h-5 w-5 text-green-500" />}
+              {hasError && <AlertCircle className="h-5 w-5 text-destructive" />}
+            </div>
+          </div>
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+  )
+}
+
+const FormFile = ({ name, label, form }: { name: keyof OnboardingData; label: string; form: any }) => {
+  const { formState: { errors }, getFieldState } = form;
+  const fileList = form.watch(name);
+  const fieldState = getFieldState(name);
+  const hasError = !!errors[name];
+  const isValid = fileList && fileList.length > 0 && !hasError;
+
+  return (
+    <FormField
+      control={form.control}
+      name={name}
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel>{label}</FormLabel>
+          <FormControl>
+             <div className={`relative flex items-center justify-between p-2 rounded-md border ${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green-500' : ''}`}>
+              <Input id={name} type="file" className="hidden" onChange={(e) => field.onChange(e.target.files)} />
+              <label htmlFor={name} className="cursor-pointer flex items-center gap-2 text-sm text-muted-foreground">
+                <Upload className="h-4 w-4" />
+                <span>{fileList?.[0]?.name || 'Upload file'}</span>
+              </label>
+               {isValid && <CheckCircle2 className="h-5 w-5 text-green-500" />}
+               {hasError && <AlertCircle className="h-5 w-5 text-destructive" />}
+            </div>
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+  )
+}
+
+export default function OnboardingForm({ initialData, onSubmit }: OnboardingFormProps) {
+  const form = useForm<OnboardingData>({
+    resolver: zodResolver(onboardingSchema),
+    defaultValues: initialData || {
+      name: '',
+      address: '',
+      city: '',
+      pincode: '',
+      state: '',
+      email: '',
+      mobile: '',
+      medicalRegNo: '',
+      panNo: '',
+      aadharNo: '',
+      gstNo: '',
+      panCard: undefined,
+      aadharCard: undefined,
+      gstCopy: undefined,
+    },
+    mode: 'onTouched',
+  });
+
+  const pincode = form.watch("pincode");
+
+  useEffect(() => {
+    if (pincode && pincode.length === 6) {
+      const state = getStateFromPincode(pincode);
+      if (state && indianStates.some(s => s.value === state)) {
+        form.setValue("state", state, { shouldValidate: true, shouldTouch: true });
+      }
+    }
+  }, [pincode, form]);
+
+  const onFormSubmit = (data: OnboardingData) => {
+    onSubmit(data);
+  };
+  
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onFormSubmit)} className="space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <FormInput name="name" label="Full Name" placeholder="Enter your full name" form={form} />
+          <FormInput name="email" label="Email ID" placeholder="Enter your email" form={form} type="email" />
+          <FormInput name="mobile" label="Mobile Number" placeholder="Enter your mobile number" form={form} type="tel" />
+          <FormInput name="medicalRegNo" label="Medical Registration Number" placeholder="Enter registration number" form={form} />
+          <FormInput name="address" label="Address" placeholder="Enter your address" form={form} />
+          <FormInput name="city" label="City" placeholder="Enter your city" form={form} />
+          <FormInput name="pincode" label="Pincode" placeholder="Enter 6-digit pincode" form={form} />
+          <FormSelect name="state" label="State" placeholder="Select your state" options={indianStates} form={form} />
+          <FormInput name="panNo" label="PAN Number" placeholder="Enter 10-digit PAN" form={form} />
+          <FormInput name="aadharNo" label="Aadhar Number" placeholder="Enter 12-digit Aadhar" form={form} />
+          <FormInput name="gstNo" label="GST Number" placeholder="Enter 15-digit GSTIN" form={form} />
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+          <FormFile name="panCard" label="Upload PAN Card" form={form} />
+          <FormFile name="aadharCard" label="Upload Aadhar Card" form={form} />
+          <FormFile name="gstCopy" label="Upload GST Copy" form={form} />
+        </div>
+
+        <div className="flex justify-end pt-6">
+          <Button type="submit" size="lg">Review & Proceed</Button>
+        </div>
+      </form>
+    </Form>
+  );
+}

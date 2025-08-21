@@ -23,9 +23,13 @@ const FilePreviewItem = ({ label, file }: { label: string; file?: File | null })
 
   useEffect(() => {
     if (file) {
-      const objectUrl = URL.createObjectURL(file);
-      setPreview(objectUrl);
-      return () => URL.revokeObjectURL(objectUrl);
+      if (file.type.startsWith('image/')) {
+        const objectUrl = URL.createObjectURL(file);
+        setPreview(objectUrl);
+        return () => URL.revokeObjectURL(objectUrl);
+      } else {
+        setPreview(null); // It's a PDF or other file, don't generate preview URL
+      }
     }
   }, [file]);
 
@@ -78,9 +82,10 @@ export default function ReviewStep({ data, onEdit, onSubmit }: ReviewStepProps) 
       <div className="space-y-6 p-6 rounded-lg border bg-muted/50">
         <h3 className="text-lg font-semibold text-black-100">Uploaded Documents</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <FilePreviewItem label="Medical Registration Certificate / License" file={data.medicalRegCertificate?.[0]} />
           <FilePreviewItem label="PAN Card" file={data.panCard?.[0]} />
           <FilePreviewItem label="Aadhar Card" file={data.aadharCard?.[0]} />
-          <FilePreviewItem label="GST Copy" file={data.gstCopy?.[0]} />
+          {data.gstNo && <FilePreviewItem label="GST Copy" file={data.gstCopy?.[0]} />}
         </div>
       </div>
 

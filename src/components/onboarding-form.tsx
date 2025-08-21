@@ -18,7 +18,7 @@ interface OnboardingFormProps {
   onSubmit: (data: OnboardingData) => void;
 }
 
-const FormInput = ({ name, label, placeholder, form, type = "text" }: { name: keyof OnboardingData; label: string; placeholder: string; form: any, type?: string }) => {
+const FormInput = ({ name, label, placeholder, form, type = "text", ...props }: { name: keyof OnboardingData; label: string; placeholder: string; form: any, type?: string, onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void }) => {
   const { formState: { touchedFields, errors }, getFieldState } = form;
   const fieldState = getFieldState(name);
   const isTouched = touchedFields[name];
@@ -34,7 +34,18 @@ const FormInput = ({ name, label, placeholder, form, type = "text" }: { name: ke
           <FormLabel>{label}</FormLabel>
           <div className="relative">
             <FormControl>
-              <Input type={type} placeholder={placeholder} {...field} className={`pr-10 ${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green-500' : ''}`} />
+              <Input
+                type={type}
+                placeholder={placeholder}
+                {...field}
+                onChange={(e) => {
+                  if (props.onChange) {
+                    props.onChange(e);
+                  }
+                  field.onChange(e);
+                }}
+                className={`pr-10 ${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green-500' : ''}`}
+              />
             </FormControl>
             <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
               {isValid && <CheckCircle2 className="h-5 w-5 text-green-500" />}
@@ -103,8 +114,8 @@ const FormFile = ({ name, label, form }: { name: keyof OnboardingData; label: st
           <FormLabel>{label}</FormLabel>
           <FormControl>
              <div className={`relative flex items-center justify-between p-2 rounded-md border ${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green-500' : ''}`}>
-              <Input id={name} type="file" className="hidden" onChange={(e) => field.onChange(e.target.files)} />
-              <label htmlFor={name} className="cursor-pointer flex items-center gap-2 text-sm text-muted-foreground">
+              <Input id={name as string} type="file" className="hidden" onChange={(e) => field.onChange(e.target.files)} accept="image/png, image/jpeg, image/jpg, application/pdf" />
+              <label htmlFor={name as string} className="cursor-pointer flex items-center gap-2 text-sm text-muted-foreground">
                 <Upload className="h-4 w-4" />
                 <span>{fileList?.[0]?.name || 'Upload file'}</span>
               </label>
@@ -134,6 +145,7 @@ export default function OnboardingForm({ initialData, onSubmit }: OnboardingForm
       panNo: '',
       aadharNo: '',
       gstNo: '',
+      medicalRegCertificate: undefined,
       panCard: undefined,
       aadharCard: undefined,
       gstCopy: undefined,
@@ -142,6 +154,7 @@ export default function OnboardingForm({ initialData, onSubmit }: OnboardingForm
   });
 
   const pincode = form.watch("pincode");
+  const gstNo = form.watch("gstNo");
 
   useEffect(() => {
     if (pincode && pincode.length === 6) {
@@ -151,6 +164,12 @@ export default function OnboardingForm({ initialData, onSubmit }: OnboardingForm
       }
     }
   }, [pincode, form]);
+
+  useEffect(() => {
+    if (gstNo) {
+        form.trigger("gstCopy");
+    }
+  }, [gstNo, form]);
 
   const onFormSubmit = (data: OnboardingData) => {
     onSubmit(data);
@@ -168,15 +187,25 @@ export default function OnboardingForm({ initialData, onSubmit }: OnboardingForm
           <FormInput name="city" label="City" placeholder="Enter your city" form={form} />
           <FormInput name="pincode" label="Pincode" placeholder="Enter 6-digit pincode" form={form} />
           <FormSelect name="state" label="State" placeholder="Select your state" options={indianStates} form={form} />
-          <FormInput name="panNo" label="PAN Number" placeholder="Enter 10-digit PAN" form={form} />
+          <FormInput 
+            name="panNo" 
+            label="PAN Number" 
+            placeholder="Enter 10-digit PAN" 
+            form={form} 
+            onChange={(e) => {
+                const upperCaseValue = e.target.value.toUpperCase();
+                form.setValue("panNo", upperCaseValue, { shouldValidate: true, shouldTouch: true });
+            }}
+          />
           <FormInput name="aadharNo" label="Aadhar Number" placeholder="Enter 12-digit Aadhar" form={form} />
-          <FormInput name="gstNo" label="GST Number" placeholder="Enter 15-digit GSTIN" form={form} />
+          <FormInput name="gstNo" label="GST Number (Optional)" placeholder="Enter 15-digit GSTIN" form={form} />
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+          <FormFile name="medicalRegCertificate" label="Medical Registration Certificate / License" form={form} />
           <FormFile name="panCard" label="Upload PAN Card" form={form} />
           <FormFile name="aadharCard" label="Upload Aadhar Card" form={form} />
-          <FormFile name="gstCopy" label="Upload GST Copy" form={form} />
+          {gstNo && <FormFile name="gstCopy" label="Upload GST Copy" form={form} />}
         </div>
 
         <div className="flex justify-end pt-6">

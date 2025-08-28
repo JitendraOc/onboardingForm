@@ -25,7 +25,8 @@ const FormInput = ({ name, label, placeholder, form, type = "text", ...props }: 
   const hasError = !!errors[name];
   const value = watch(name);
   const isOptional = name === 'gstNo';
-  const isValid = isTouched && !hasError && (isOptional ? !!value : !!value);
+  const isValid = isTouched && !hasError && (isOptional ? true : !!value);
+  const showCheck = isOptional ? isTouched && !hasError && !!value : isValid;
 
   return (
     <FormField
@@ -46,11 +47,11 @@ const FormInput = ({ name, label, placeholder, form, type = "text", ...props }: 
                   }
                   field.onChange(e);
                 }}
-                className={`pr-10 ${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green' : ''}`}
+                className={`pr-10 ${hasError ? 'border-destructive' : ''} ${showCheck ? 'border-green' : ''}`}
               />
             </FormControl>
             <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-              {isValid && <CheckCircle2 className="h-5 w-5 text-green" />}
+              {showCheck && <CheckCircle2 className="h-5 w-5 text-green" />}
               {hasError && <AlertCircle className="h-5 w-5 text-destructive" />}
             </div>
           </div>
@@ -115,7 +116,7 @@ const FormFile = ({ name, label, form }: { name: keyof OnboardingData; label: st
         <FormItem>
           <FormLabel>{label}</FormLabel>
           <FormControl>
-             <label htmlFor={name as string} className={`relative flex items-center justify-between p-2 rounded-md border cursor-pointer ${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green' : ''}`}>
+             <label htmlFor={name as string} className={`relative flex items-center justify-between p-2 rounded-md border cursor-pointer w-full h-10 ${hasError ? 'border-destructive' : ''} ${isValid ? 'border-green' : ''}`}>
               <Input id={name as string} type="file" className="hidden" onChange={(e) => field.onChange(e.target.files)} accept="image/png, image/jpeg, image/jpg, application/pdf" />
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Upload className="h-4 w-4" />

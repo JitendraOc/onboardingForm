@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -25,8 +26,9 @@ const FormInput = ({ name, label, placeholder, form, type = "text", ...props }: 
   const hasError = !!errors[name];
   const value = watch(name);
   const isOptional = name === 'gstNo';
-  const isValid = isTouched && !hasError && (isOptional ? true : !!value);
-  const showCheck = (isOptional ? isTouched && !hasError && !!value : isValid);
+  const isValid = isTouched && !hasError && !!value;
+  const showCheck = (isOptional ? (isTouched && !hasError && !!value) : (isTouched && !hasError && !!value));
+
 
   return (
     <FormField
@@ -51,7 +53,7 @@ const FormInput = ({ name, label, placeholder, form, type = "text", ...props }: 
               />
             </FormControl>
             <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-              {showCheck && <CheckCircle2 className="h-5 w-5 text-green-500" />}
+              {showCheck && <CheckCircle2 className="h-5 w-5 text-green" />}
               {hasError && <AlertCircle className="h-5 w-5 text-destructive" />}
             </div>
           </div>
@@ -90,7 +92,7 @@ const FormSelect = ({ name, label, placeholder, options, form }: { name: keyof O
               </SelectContent>
             </Select>
             <div className="absolute inset-y-0 right-0 pr-10 flex items-center pointer-events-none">
-              {isValid && <CheckCircle2 className="h-5 w-5 text-green-500" />}
+              {isValid && <CheckCircle2 className="h-5 w-5 text-green" />}
               {hasError && <AlertCircle className="h-5 w-5 text-destructive" />}
             </div>
           </div>
@@ -132,7 +134,7 @@ const FormFile = ({ name, label, form, onChange }: { name: keyof OnboardingData;
                 <Upload className="h-4 w-4" />
                 <span>{fileList?.[0]?.name || 'Upload file'}</span>
               </div>
-               {isValid && <CheckCircle2 className="h-5 w-5 text-green-500" />}
+               {isValid && <CheckCircle2 className="h-5 w-5 text-green" />}
                {hasError && <AlertCircle className="h-5 w-5 text-destructive" />}
             </label>
           </FormControl>

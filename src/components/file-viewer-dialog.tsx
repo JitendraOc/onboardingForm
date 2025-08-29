@@ -22,7 +22,7 @@ export default function FileViewerDialog({ file, isOpen, onClose }: FileViewerDi
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => { if (!open) { onClose(); URL.revokeObjectURL(fileUrl); } }}>
-      <DialogContent className="max-w-[90vw] h-[90vh] oca-flex oca-flex-col oca-p-4">
+      <DialogContent className="oca-max-w-[90vw] oca-h-[90vh] oca-flex oca-flex-col oca-p-4">
         <div className="oca-relative oca-flex-grow oca-w-full oca-h-full">
           {file.type.startsWith('image/') ? (
             <Image

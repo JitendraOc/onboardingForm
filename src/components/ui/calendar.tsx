@@ -18,47 +18,47 @@ function Calendar({
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
-      className={cn("p-3", className)}
+      className={cn("oca-p-3", className)}
       classNames={{
-        months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
-        month: "space-y-4",
-        caption: "flex justify-center pt-1 relative items-center",
-        caption_label: "text-sm font-medium",
-        nav: "space-x-1 flex items-center",
+        months: "oca-flex oca-flex-col sm:oca-flex-row oca-space-y-4 sm:oca-space-x-4 sm:oca-space-y-0",
+        month: "oca-space-y-4",
+        caption: "oca-flex oca-justify-center oca-pt-1 oca-relative oca-items-center",
+        caption_label: "oca-text-sm oca-font-medium",
+        nav: "oca-space-x-1 oca-flex oca-items-center",
         nav_button: cn(
           buttonVariants({ variant: "outline" }),
-          "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100"
+          "oca-h-7 oca-w-7 oca-bg-transparent oca-p-0 oca-opacity-50 hover:oca-opacity-100"
         ),
-        nav_button_previous: "absolute left-1",
-        nav_button_next: "absolute right-1",
-        table: "w-full border-collapse space-y-1",
-        head_row: "flex",
+        nav_button_previous: "oca-absolute oca-left-1",
+        nav_button_next: "oca-absolute oca-right-1",
+        table: "oca-w-full oca-border-collapse oca-space-y-1",
+        head_row: "oca-flex",
         head_cell:
-          "text-muted-foreground rounded-md w-9 font-normal text-[0.8rem]",
-        row: "flex w-full mt-2",
-        cell: "h-9 w-9 text-center text-sm p-0 relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].day-outside)]:bg-accent/50 [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
+          "oca-text-muted-foreground oca-rounded-md oca-w-9 oca-font-normal oca-text-[0.8rem]",
+        row: "oca-flex oca-w-full oca-mt-2",
+        cell: "oca-h-9 oca-w-9 oca-text-center oca-text-sm oca-p-0 oca-relative [&:has([aria-selected].day-range-end)]:oca-rounded-r-md [&:has([aria-selected].day-outside)]:oca-bg-accent/50 [&:has([aria-selected])]:oca-bg-accent first:[&:has([aria-selected])]:oca-rounded-l-md last:[&:has([aria-selected])]:oca-rounded-r-md focus-within:oca-relative focus-within:oca-z-20",
         day: cn(
           buttonVariants({ variant: "ghost" }),
-          "h-9 w-9 p-0 font-normal aria-selected:opacity-100"
+          "oca-h-9 oca-w-9 oca-p-0 oca-font-normal aria-selected:oca-opacity-100"
         ),
         day_range_end: "day-range-end",
         day_selected:
-          "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground",
-        day_today: "bg-accent text-accent-foreground",
+          "oca-bg-primary oca-text-primary-foreground hover:oca-bg-primary hover:oca-text-primary-foreground focus:oca-bg-primary focus:oca-text-primary-foreground",
+        day_today: "oca-bg-accent oca-text-accent-foreground",
         day_outside:
-          "day-outside text-muted-foreground aria-selected:bg-accent/50 aria-selected:text-muted-foreground",
-        day_disabled: "text-muted-foreground opacity-50",
+          "day-outside oca-text-muted-foreground aria-selected:oca-bg-accent/50 aria-selected:oca-text-muted-foreground",
+        day_disabled: "oca-text-muted-foreground oca-opacity-50",
         day_range_middle:
-          "aria-selected:bg-accent aria-selected:text-accent-foreground",
-        day_hidden: "invisible",
+          "aria-selected:oca-bg-accent aria-selected:oca-text-accent-foreground",
+        day_hidden: "oca-invisible",
         ...classNames,
       }}
       components={{
         IconLeft: ({ className, ...props }) => (
-          <ChevronLeft className={cn("h-4 w-4", className)} {...props} />
+          <ChevronLeft className={cn("oca-h-4 oca-w-4", className)} {...props} />
         ),
         IconRight: ({ className, ...props }) => (
-          <ChevronRight className={cn("h-4 w-4", className)} {...props} />
+          <ChevronRight className={cn("oca-h-4 oca-w-4", className)} {...props} />
         ),
       }}
       {...props}

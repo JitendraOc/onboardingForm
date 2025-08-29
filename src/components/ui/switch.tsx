@@ -11,7 +11,7 @@ const Switch = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SwitchPrimitives.Root
     className={cn(
-      "peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
+      "oca-peer oca-inline-flex oca-h-6 oca-w-11 oca-shrink-0 oca-cursor-pointer oca-items-center oca-rounded-full oca-border-2 oca-border-transparent oca-transition-colors focus-visible:oca-outline-none focus-visible:oca-ring-2 focus-visible:oca-ring-ring focus-visible:oca-ring-offset-2 focus-visible:oca-ring-offset-background disabled:oca-cursor-not-allowed disabled:oca-opacity-50 data-[state=checked]:oca-bg-primary data-[state=unchecked]:oca-bg-input",
       className
     )}
     {...props}
@@ -19,7 +19,7 @@ const Switch = React.forwardRef<
   >
     <SwitchPrimitives.Thumb
       className={cn(
-        "pointer-events-none block h-5 w-5 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-0"
+        "oca-pointer-events-none oca-block oca-h-5 oca-w-5 oca-rounded-full oca-bg-background oca-shadow-lg oca-ring-0 oca-transition-transform data-[state=checked]:oca-translate-x-5 data-[state=unchecked]:oca-translate-x-0"
       )}
     />
   </SwitchPrimitives.Root>

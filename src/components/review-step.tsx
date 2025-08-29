@@ -13,9 +13,9 @@ interface ReviewStepProps {
 }
 
 const DetailItem = ({ label, value }: { label: string; value?: string | number | null }) => (
-  <div className="flex flex-col">
-    <p className="text-sm text-muted-foreground">{label}</p>
-    <p className="font-semibold text-black-100">{value || "N/A"}</p>
+  <div className="oca-flex oca-flex-col">
+    <p className="oca-text-sm oca-text-muted-foreground">{label}</p>
+    <p className="oca-font-semibold oca-text-black-100">{value || "N/A"}</p>
   </div>
 );
 
@@ -31,11 +31,11 @@ const FilePreviewItem = ({ label, file, onFileClick }: { label: string; file?: F
   }, [file]);
 
   return (
-    <div className="flex flex-col">
-      <p className="text-sm text-muted-foreground">{label}</p>
+    <div className="oca-flex oca-flex-col">
+      <p className="oca-text-sm oca-text-muted-foreground">{label}</p>
       <button
         type="button"
-        className="text-left w-full mt-2"
+        className="oca-text-left oca-w-full oca-mt-2"
         onClick={() => file && onFileClick(file)}
         disabled={!file}
       >
@@ -45,10 +45,10 @@ const FilePreviewItem = ({ label, file, onFileClick }: { label: string; file?: F
             alt={`${label} preview`}
             width={200}
             height={120}
-            className="rounded-lg object-cover border"
+            className="oca-rounded-lg oca-object-cover oca-border"
           />
         ) : (
-          <p className="font-semibold text-black-100 underline-offset-4 hover:underline">{file?.name || "N/A"}</p>
+          <p className="oca-font-semibold oca-text-black-100 oca-underline-offset-4 hover:oca-underline">{file?.name || "N/A"}</p>
         )}
       </button>
     </div>
@@ -73,10 +73,10 @@ export default function ReviewStep({ data, onEdit, onSubmit }: ReviewStepProps) 
 
   return (
     <>
-      <div className="space-y-8">
-        <div className="space-y-6 p-6 rounded-lg border bg-muted/50">
-          <h3 className="text-lg font-semibold text-black-100">Personal & Contact Information</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <div className="oca-space-y-8">
+        <div className="oca-space-y-6 oca-p-6 oca-rounded-lg oca-border oca-bg-muted/50">
+          <h3 className="oca-text-lg oca-font-semibold oca-text-black-100">Personal & Contact Information</h3>
+          <div className="oca-grid oca-grid-cols-1 sm:oca-grid-cols-2 md:oca-grid-cols-3 oca-gap-6">
             <DetailItem label="Full Name" value={data.name} />
             <DetailItem label="Email ID" value={data.email} />
             <DetailItem label="Mobile Number" value={data.mobile} />
@@ -87,9 +87,9 @@ export default function ReviewStep({ data, onEdit, onSubmit }: ReviewStepProps) 
           </div>
         </div>
         
-        <div className="space-y-6 p-6 rounded-lg border bg-muted/50">
-          <h3 className="text-lg font-semibold text-black-100">Professional & Tax Information</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div className="oca-space-y-6 oca-p-6 oca-rounded-lg oca-border oca-bg-muted/50">
+          <h3 className="oca-text-lg oca-font-semibold oca-text-black-100">Professional & Tax Information</h3>
+          <div className="oca-grid oca-grid-cols-1 sm:oca-grid-cols-2 md:oca-grid-cols-3 oca-gap-6">
             <DetailItem label="Medical Registration No." value={data.medicalRegNo} />
             <DetailItem label="PAN Number" value={data.panNo} />
             <DetailItem label="Aadhar Number" value={data.aadharNo} />
@@ -97,9 +97,9 @@ export default function ReviewStep({ data, onEdit, onSubmit }: ReviewStepProps) 
           </div>
         </div>
 
-        <div className="space-y-6 p-6 rounded-lg border bg-muted/50">
-          <h3 className="text-lg font-semibold text-black-100">Uploaded Documents</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div className="oca-space-y-6 oca-p-6 oca-rounded-lg oca-border oca-bg-muted/50">
+          <h3 className="oca-text-lg oca-font-semibold oca-text-black-100">Uploaded Documents</h3>
+          <div className="oca-grid oca-grid-cols-1 sm:oca-grid-cols-2 md:oca-grid-cols-3 oca-gap-6">
             <FilePreviewItem label="Medical Registration Certificate / License" file={data.medicalRegCertificate?.[0]} onFileClick={handleFileClick} />
             <FilePreviewItem label="PAN Card" file={data.panCard?.[0]} onFileClick={handleFileClick} />
             <FilePreviewItem label="Aadhar Card" file={data.aadharCard?.[0]} onFileClick={handleFileClick} />
@@ -107,7 +107,7 @@ export default function ReviewStep({ data, onEdit, onSubmit }: ReviewStepProps) 
           </div>
         </div>
 
-        <div className="flex justify-between items-center pt-6">
+        <div className="oca-flex oca-justify-between oca-items-center oca-pt-6">
           <Button variant="outline" onClick={onEdit}>
             Edit Details
           </Button>

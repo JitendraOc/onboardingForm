@@ -22,27 +22,27 @@ export default function FileViewerDialog({ file, isOpen, onClose }: FileViewerDi
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => { if (!open) { onClose(); URL.revokeObjectURL(fileUrl); } }}>
-      <DialogContent className="max-w-[90vw] h-[90vh] flex flex-col p-4">
-        <div className="relative flex-grow w-full h-full">
+      <DialogContent className="max-w-[90vw] h-[90vh] oca-flex oca-flex-col oca-p-4">
+        <div className="oca-relative oca-flex-grow oca-w-full oca-h-full">
           {file.type.startsWith('image/') ? (
             <Image
               src={fileUrl}
               alt={`${file.name} preview`}
               fill
-              className="object-contain"
+              className="oca-object-contain"
             />
           ) : (
             <iframe
               src={fileUrl}
               title={file.name}
-              className="w-full h-full"
+              className="oca-w-full oca-h-full"
             />
           )}
         </div>
         <DialogClose asChild>
-            <Button variant="outline" className="absolute top-4 right-4">
-                <X className="h-4 w-4" />
-                <span className="sr-only">Close</span>
+            <Button variant="outline" className="oca-absolute oca-top-4 oca-right-4">
+                <X className="oca-h-4 oca-w-4" />
+                <span className="oca-sr-only">Close</span>
             </Button>
         </DialogClose>
       </DialogContent>

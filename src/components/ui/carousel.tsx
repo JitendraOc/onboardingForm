@@ -137,7 +137,7 @@ const Carousel = React.forwardRef<
         <div
           ref={ref}
           onKeyDownCapture={handleKeyDown}
-          className={cn("relative", className)}
+          className={cn("oca-relative", className)}
           role="region"
           aria-roledescription="carousel"
           {...props}
@@ -157,12 +157,12 @@ const CarouselContent = React.forwardRef<
   const { carouselRef, orientation } = useCarousel()
 
   return (
-    <div ref={carouselRef} className="overflow-hidden">
+    <div ref={carouselRef} className="oca-overflow-hidden">
       <div
         ref={ref}
         className={cn(
-          "flex",
-          orientation === "horizontal" ? "-ml-4" : "-mt-4 flex-col",
+          "oca-flex",
+          orientation === "horizontal" ? "-oca-ml-4" : "-oca-mt-4 oca-flex-col",
           className
         )}
         {...props}
@@ -184,8 +184,8 @@ const CarouselItem = React.forwardRef<
       role="group"
       aria-roledescription="slide"
       className={cn(
-        "min-w-0 shrink-0 grow-0 basis-full",
-        orientation === "horizontal" ? "pl-4" : "pt-4",
+        "oca-min-w-0 oca-shrink-0 oca-grow-0 oca-basis-full",
+        orientation === "horizontal" ? "oca-pl-4" : "oca-pt-4",
         className
       )}
       {...props}
@@ -206,18 +206,18 @@ const CarouselPrevious = React.forwardRef<
       variant={variant}
       size={size}
       className={cn(
-        "absolute  h-8 w-8 rounded-full",
+        "oca-absolute  oca-h-8 oca-w-8 oca-rounded-full",
         orientation === "horizontal"
-          ? "-left-12 top-1/2 -translate-y-1/2"
-          : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
+          ? "-oca-left-12 oca-top-1/2 -oca-translate-y-1/2"
+          : "-oca-top-12 oca-left-1/2 -oca-translate-x-1/2 oca-rotate-90",
         className
       )}
       disabled={!canScrollPrev}
       onClick={scrollPrev}
       {...props}
     >
-      <ArrowLeft className="h-4 w-4" />
-      <span className="sr-only">Previous slide</span>
+      <ArrowLeft className="oca-h-4 oca-w-4" />
+      <span className="oca-sr-only">Previous slide</span>
     </Button>
   )
 })
@@ -235,18 +235,18 @@ const CarouselNext = React.forwardRef<
       variant={variant}
       size={size}
       className={cn(
-        "absolute h-8 w-8 rounded-full",
+        "oca-absolute oca-h-8 oca-w-8 oca-rounded-full",
         orientation === "horizontal"
-          ? "-right-12 top-1/2 -translate-y-1/2"
-          : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
+          ? "-oca-right-12 oca-top-1/2 -oca-translate-y-1/2"
+          : "-oca-bottom-12 oca-left-1/2 -oca-translate-x-1/2 oca-rotate-90",
         className
       )}
       disabled={!canScrollNext}
       onClick={scrollNext}
       {...props}
     >
-      <ArrowRight className="h-4 w-4" />
-      <span className="sr-only">Next slide</span>
+      <ArrowRight className="oca-h-4 oca-w-4" />
+      <span className="oca-sr-only">Next slide</span>
     </Button>
   )
 })

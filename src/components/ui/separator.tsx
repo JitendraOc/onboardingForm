@@ -18,8 +18,8 @@ const Separator = React.forwardRef<
       decorative={decorative}
       orientation={orientation}
       className={cn(
-        "shrink-0 bg-border",
-        orientation === "horizontal" ? "h-[1px] w-full" : "h-full w-[1px]",
+        "oca-shrink-0 oca-bg-border",
+        orientation === "horizontal" ? "oca-h-[1px] oca-w-full" : "oca-h-full oca-w-[1px]",
         className
       )}
       {...props}

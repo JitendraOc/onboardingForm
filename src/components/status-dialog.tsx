@@ -26,19 +26,19 @@ const statusConfig = {
   approved: {
     title: "Application Approved",
     Icon: CheckCircle2,
-    iconClassName: "text-green",
+    iconClassName: "oca-text-green",
     description: "Congratulations! Your application has been approved.",
   },
   pending: {
     title: "Application Pending",
     Icon: AlertTriangle,
-    iconClassName: "text-yellow-500",
+    iconClassName: "oca-text-yellow-500",
     description: "Your application is currently under review. We will notify you once there is an update.",
   },
   "not-approved": {
     title: "Application Not Approved",
     Icon: XCircle,
-    iconClassName: "text-destructive",
+    iconClassName: "oca-text-destructive",
     description: "We were unable to approve your application for the following reason:",
   },
 };
@@ -50,22 +50,22 @@ export default function StatusDialog({ status, isOpen, onClose }: StatusDialogPr
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:oca-max-w-[425px]">
         <DialogHeader>
-          <div className="flex justify-center mb-4">
-            <config.Icon className={`h-16 w-16 ${config.iconClassName}`} />
+          <div className="oca-flex oca-justify-center oca-mb-4">
+            <config.Icon className={`oca-h-16 oca-w-16 ${config.iconClassName}`} />
           </div>
-          <DialogTitle className="text-center text-2xl">{config.title}</DialogTitle>
-          <DialogDescription className="text-center pt-2">
+          <DialogTitle className="oca-text-center oca-text-2xl">{config.title}</DialogTitle>
+          <DialogDescription className="oca-text-center oca-pt-2">
             {config.description}
           </DialogDescription>
           {status.type === 'not-approved' && (
-             <p className="text-center font-semibold text-muted-foreground pt-2">
+             <p className="oca-text-center oca-font-semibold oca-text-muted-foreground oca-pt-2">
                 &quot;{status.reason}&quot;
             </p>
           )}
         </DialogHeader>
-        <DialogFooter className="flex-col-reverse sm:flex-row sm:justify-center gap-2 pt-4">
+        <DialogFooter className="flex-col-reverse sm:oca-flex-row sm:oca-justify-center oca-gap-2 oca-pt-4">
           {status.type === 'not-approved' && (
             <Button asChild>
               <a href="mailto:support@doconboard.com">Contact Support</a>

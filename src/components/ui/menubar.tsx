@@ -43,7 +43,7 @@ const Menubar = React.forwardRef<
   <MenubarPrimitive.Root
     ref={ref}
     className={cn(
-      "flex h-10 items-center space-x-1 rounded-md border bg-background p-1",
+      "oca-flex oca-h-10 oca-items-center oca-space-x-1 oca-rounded-md oca-border oca-bg-background oca-p-1",
       className
     )}
     {...props}
@@ -58,7 +58,7 @@ const MenubarTrigger = React.forwardRef<
   <MenubarPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex cursor-default select-none items-center rounded-sm px-3 py-1.5 text-sm font-medium outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+      "oca-flex oca-cursor-default oca-select-none oca-items-center oca-rounded-sm oca-px-3 oca-py-1.5 oca-text-sm oca-font-medium oca-outline-none focus:oca-bg-accent focus:oca-text-accent-foreground data-[state=open]:oca-bg-accent data-[state=open]:oca-text-accent-foreground",
       className
     )}
     {...props}
@@ -75,14 +75,14 @@ const MenubarSubTrigger = React.forwardRef<
   <MenubarPrimitive.SubTrigger
     ref={ref}
     className={cn(
-      "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
-      inset && "pl-8",
+      "oca-flex oca-cursor-default oca-select-none oca-items-center oca-rounded-sm oca-px-2 oca-py-1.5 oca-text-sm oca-outline-none focus:oca-bg-accent focus:oca-text-accent-foreground data-[state=open]:oca-bg-accent data-[state=open]:oca-text-accent-foreground",
+      inset && "oca-pl-8",
       className
     )}
     {...props}
   >
     {children}
-    <ChevronRight className="ml-auto h-4 w-4" />
+    <ChevronRight className="oca-ml-auto oca-h-4 oca-w-4" />
   </MenubarPrimitive.SubTrigger>
 ))
 MenubarSubTrigger.displayName = MenubarPrimitive.SubTrigger.displayName
@@ -94,7 +94,7 @@ const MenubarSubContent = React.forwardRef<
   <MenubarPrimitive.SubContent
     ref={ref}
     className={cn(
-      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      "oca-z-50 oca-min-w-[8rem] oca-overflow-hidden oca-rounded-md oca-border oca-bg-popover oca-p-1 oca-text-popover-foreground data-[state=open]:oca-animate-in data-[state=closed]:oca-animate-out data-[state=closed]:oca-fade-out-0 data-[state=open]:oca-fade-in-0 data-[state=closed]:oca-zoom-out-95 data-[state=open]:oca-zoom-in-95 data-[side=bottom]:oca-slide-in-from-top-2 data-[side=left]:oca-slide-in-from-right-2 data-[side=right]:oca-slide-in-from-left-2 data-[side=top]:oca-slide-in-from-bottom-2",
       className
     )}
     {...props}
@@ -117,7 +117,7 @@ const MenubarContent = React.forwardRef<
         alignOffset={alignOffset}
         sideOffset={sideOffset}
         className={cn(
-          "z-50 min-w-[12rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+          "oca-z-50 oca-min-w-[12rem] oca-overflow-hidden oca-rounded-md oca-border oca-bg-popover oca-p-1 oca-text-popover-foreground oca-shadow-md data-[state=open]:oca-animate-in data-[state=closed]:oca-fade-out-0 data-[state=open]:oca-fade-in-0 data-[state=closed]:oca-zoom-out-95 data-[state=open]:oca-zoom-in-95 data-[side=bottom]:oca-slide-in-from-top-2 data-[side=left]:oca-slide-in-from-right-2 data-[side=right]:oca-slide-in-from-left-2 data-[side=top]:oca-slide-in-from-bottom-2",
           className
         )}
         {...props}
@@ -136,8 +136,8 @@ const MenubarItem = React.forwardRef<
   <MenubarPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      inset && "pl-8",
+      "oca-relative oca-flex oca-cursor-default oca-select-none oca-items-center oca-rounded-sm oca-px-2 oca-py-1.5 oca-text-sm oca-outline-none focus:oca-bg-accent focus:oca-text-accent-foreground data-[disabled]:oca-pointer-events-none data-[disabled]:oca-opacity-50",
+      inset && "oca-pl-8",
       className
     )}
     {...props}
@@ -152,15 +152,15 @@ const MenubarCheckboxItem = React.forwardRef<
   <MenubarPrimitive.CheckboxItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "oca-relative oca-flex oca-cursor-default oca-select-none oca-items-center oca-rounded-sm oca-py-1.5 oca-pl-8 oca-pr-2 oca-text-sm oca-outline-none focus:oca-bg-accent focus:oca-text-accent-foreground data-[disabled]:oca-pointer-events-none data-[disabled]:oca-opacity-50",
       className
     )}
     checked={checked}
     {...props}
   >
-    <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+    <span className="oca-absolute oca-left-2 oca-flex oca-h-3.5 oca-w-3.5 oca-items-center oca-justify-center">
       <MenubarPrimitive.ItemIndicator>
-        <Check className="h-4 w-4" />
+        <Check className="oca-h-4 oca-w-4" />
       </MenubarPrimitive.ItemIndicator>
     </span>
     {children}
@@ -175,14 +175,14 @@ const MenubarRadioItem = React.forwardRef<
   <MenubarPrimitive.RadioItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "oca-relative oca-flex oca-cursor-default oca-select-none oca-items-center oca-rounded-sm oca-py-1.5 oca-pl-8 oca-pr-2 oca-text-sm oca-outline-none focus:oca-bg-accent focus:oca-text-accent-foreground data-[disabled]:oca-pointer-events-none data-[disabled]:oca-opacity-50",
       className
     )}
     {...props}
   >
-    <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+    <span className="oca-absolute oca-left-2 oca-flex oca-h-3.5 oca-w-3.5 oca-items-center oca-justify-center">
       <MenubarPrimitive.ItemIndicator>
-        <Circle className="h-2 w-2 fill-current" />
+        <Circle className="oca-h-2 oca-w-2 oca-fill-current" />
       </MenubarPrimitive.ItemIndicator>
     </span>
     {children}
@@ -199,8 +199,8 @@ const MenubarLabel = React.forwardRef<
   <MenubarPrimitive.Label
     ref={ref}
     className={cn(
-      "px-2 py-1.5 text-sm font-semibold",
-      inset && "pl-8",
+      "oca-px-2 oca-py-1.5 oca-text-sm oca-font-semibold",
+      inset && "oca-pl-8",
       className
     )}
     {...props}
@@ -214,7 +214,7 @@ const MenubarSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <MenubarPrimitive.Separator
     ref={ref}
-    className={cn("-mx-1 my-1 h-px bg-muted", className)}
+    className={cn("-oca-mx-1 oca-my-1 oca-h-px oca-bg-muted", className)}
     {...props}
   />
 ))
@@ -227,7 +227,7 @@ const MenubarShortcut = ({
   return (
     <span
       className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground",
+        "oca-ml-auto oca-text-xs oca-tracking-widest oca-text-muted-foreground",
         className
       )}
       {...props}

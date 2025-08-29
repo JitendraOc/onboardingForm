@@ -65,23 +65,23 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8">
-       <div className="w-full max-w-4xl mx-auto">
-        <header className="flex items-center justify-center mb-6">
-          <Gem className="h-8 w-8 text-primary mr-3" />
-          <h1 className="text-3xl md:text-4xl font-bold text-center text-primary">DocOnBoard</h1>
+    <div className="oca-min-h-screen oca-bg-background oca-flex oca-flex-col oca-items-center oca-justify-center oca-p-4 sm:oca-p-6 lg:oca-p-8">
+       <div className="oca-w-full oca-max-w-4xl oca-mx-auto">
+        <header className="oca-flex oca-items-center oca-justify-center oca-mb-6">
+          <Gem className="oca-h-8 oca-w-8 oca-text-primary oca-mr-3" />
+          <h1 className="oca-text-3xl md:oca-text-4xl oca-font-bold oca-text-center oca-text-primary">DocOnBoard</h1>
         </header>
 
-        <Card className="w-full shadow-3xl">
+        <Card className="oca-w-full oca-shadow-3xl">
           <CardHeader>
-            <CardTitle className="text-2xl text-center text-black-100">{getTitleForStep()}</CardTitle>
+            <CardTitle className="oca-text-2xl oca-text-center oca-text-black-100">{getTitleForStep()}</CardTitle>
           </CardHeader>
           <CardContent>
             {getStepComponent()}
           </CardContent>
         </Card>
 
-        <footer className="text-center mt-8 text-muted-foreground text-sm">
+        <footer className="oca-text-center oca-mt-8 oca-text-muted-foreground oca-text-sm">
           <p>&copy; {new Date().getFullYear()} DocOnBoard. All rights reserved.</p>
         </footer>
       </div>

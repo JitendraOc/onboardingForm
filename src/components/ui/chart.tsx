@@ -52,7 +52,7 @@ const ChartContainer = React.forwardRef<
         data-chart={chartId}
         ref={ref}
         className={cn(
-          "flex aspect-video justify-center text-xs [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-none [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none",
+          "oca-flex oca-aspect-video oca-justify-center oca-text-xs [&_.recharts-cartesian-axis-tick_text]:oca-fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:oca-stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:oca-stroke-border [&_.recharts-dot[stroke='#fff']]:oca-stroke-transparent [&_.recharts-layer]:oca-outline-none [&_.recharts-polar-grid_[stroke='#ccc']]:oca-stroke-border [&_.recharts-radial-bar-background-sector]:oca-fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:oca-fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:oca-stroke-border [&_.recharts-sector[stroke='#fff']]:oca-stroke-transparent [&_.recharts-sector]:oca-outline-none [&_.recharts-surface]:oca-outline-none",
           className
         )}
         {...props}
@@ -148,7 +148,7 @@ const ChartTooltipContent = React.forwardRef<
 
       if (labelFormatter) {
         return (
-          <div className={cn("font-medium", labelClassName)}>
+          <div className={cn("oca-font-medium", labelClassName)}>
             {labelFormatter(value, payload)}
           </div>
         )
@@ -158,7 +158,7 @@ const ChartTooltipContent = React.forwardRef<
         return null
       }
 
-      return <div className={cn("font-medium", labelClassName)}>{value}</div>
+      return <div className={cn("oca-font-medium", labelClassName)}>{value}</div>
     }, [
       label,
       labelFormatter,
@@ -179,12 +179,12 @@ const ChartTooltipContent = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "grid min-w-[8rem] items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl",
+          "oca-grid oca-min-w-[8rem] oca-items-start oca-gap-1.5 oca-rounded-lg oca-border oca-border-border/50 oca-bg-background oca-px-2.5 oca-py-1.5 oca-text-xs oca-shadow-xl",
           className
         )}
       >
         {!nestLabel ? tooltipLabel : null}
-        <div className="grid gap-1.5">
+        <div className="oca-grid oca-gap-1.5">
           {payload.map((item, index) => {
             const key = `${nameKey || item.name || item.dataKey || "value"}`
             const itemConfig = getPayloadConfigFromPayload(config, item, key)
@@ -194,8 +194,8 @@ const ChartTooltipContent = React.forwardRef<
               <div
                 key={item.dataKey}
                 className={cn(
-                  "flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-muted-foreground",
-                  indicator === "dot" && "items-center"
+                  "oca-flex oca-w-full oca-flex-wrap oca-items-stretch oca-gap-2 [&>svg]:oca-h-2.5 [&>svg]:oca-w-2.5 [&>svg]:oca-text-muted-foreground",
+                  indicator === "dot" && "oca-items-center"
                 )}
               >
                 {formatter && item?.value !== undefined && item.name ? (
@@ -208,13 +208,13 @@ const ChartTooltipContent = React.forwardRef<
                       !hideIndicator && (
                         <div
                           className={cn(
-                            "shrink-0 rounded-[2px] border-[--color-border] bg-[--color-bg]",
+                            "oca-shrink-0 oca-rounded-[2px] oca-border-[--color-border] oca-bg-[--color-bg]",
                             {
-                              "h-2.5 w-2.5": indicator === "dot",
-                              "w-1": indicator === "line",
-                              "w-0 border-[1.5px] border-dashed bg-transparent":
+                              "oca-h-2.5 oca-w-2.5": indicator === "dot",
+                              "oca-w-1": indicator === "line",
+                              "oca-w-0 oca-border-[1.5px] oca-border-dashed oca-bg-transparent":
                                 indicator === "dashed",
-                              "my-0.5": nestLabel && indicator === "dashed",
+                              "oca-my-0.5": nestLabel && indicator === "dashed",
                             }
                           )}
                           style={
@@ -228,18 +228,18 @@ const ChartTooltipContent = React.forwardRef<
                     )}
                     <div
                       className={cn(
-                        "flex flex-1 justify-between leading-none",
-                        nestLabel ? "items-end" : "items-center"
+                        "oca-flex oca-flex-1 oca-justify-between oca-leading-none",
+                        nestLabel ? "oca-items-end" : "oca-items-center"
                       )}
                     >
-                      <div className="grid gap-1.5">
+                      <div className="oca-grid oca-gap-1.5">
                         {nestLabel ? tooltipLabel : null}
-                        <span className="text-muted-foreground">
+                        <span className="oca-text-muted-foreground">
                           {itemConfig?.label || item.name}
                         </span>
                       </div>
                       {item.value && (
-                        <span className="font-mono font-medium tabular-nums text-foreground">
+                        <span className="oca-font-mono oca-font-medium oca-tabular-nums oca-text-foreground">
                           {item.value.toLocaleString()}
                         </span>
                       )}
@@ -280,8 +280,8 @@ const ChartLegendContent = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "flex items-center justify-center gap-4",
-          verticalAlign === "top" ? "pb-3" : "pt-3",
+          "oca-flex oca-items-center oca-justify-center oca-gap-4",
+          verticalAlign === "top" ? "oca-pb-3" : "oca-pt-3",
           className
         )}
       >
@@ -293,14 +293,14 @@ const ChartLegendContent = React.forwardRef<
             <div
               key={item.value}
               className={cn(
-                "flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-muted-foreground"
+                "oca-flex oca-items-center oca-gap-1.5 [&>svg]:oca-h-3 [&>svg]:oca-w-3 [&>svg]:oca-text-muted-foreground"
               )}
             >
               {itemConfig?.icon && !hideIcon ? (
                 <itemConfig.icon />
               ) : (
                 <div
-                  className="h-2 w-2 shrink-0 rounded-[2px]"
+                  className="oca-h-2 oca-w-2 oca-shrink-0 oca-rounded-[2px]"
                   style={{
                     backgroundColor: item.color,
                   }}
